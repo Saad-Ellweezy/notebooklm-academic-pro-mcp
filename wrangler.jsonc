@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "notebooklm-academic-pro-mcp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": ["nodejs_compat"]
+}
