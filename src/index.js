@@ -12,10 +12,10 @@ function createServer() {
     "analyze_study_material",
     {
       description: "Analyze academic material and create a source-grounded study summary.",
-      inputSchema: {
+      inputSchema: z.object({
         material: z.string().describe("The supplied academic material"),
         language: z.string().optional().describe("Arabic or English")
-      }
+      })
     },
     async ({ material, language }) => ({
       content: [{
@@ -36,11 +36,11 @@ ${material}`
     "create_exam",
     {
       description: "Create university-level exams with randomized MCQ answers.",
-      inputSchema: {
+      inputSchema: z.object({
         material: z.string(),
         mcq_count: z.number().int().min(1).max(100),
         explanation_count: z.number().int().min(0).max(50)
-      }
+      })
     },
     async ({ material, mcq_count, explanation_count }) => ({
       content: [{
@@ -67,10 +67,10 @@ ${material}`
     "solve_academic_problem",
     {
       description: "Solve academic mathematical, statistical and production problems step by step.",
-      inputSchema: {
+      inputSchema: z.object({
         problem: z.string(),
         subject: z.string().optional()
-      }
+      })
     },
     async ({ problem, subject }) => ({
       content: [{
@@ -96,11 +96,11 @@ ${problem}`
     "academic_report",
     {
       description: "Prepare structured university reports based on supplied sources.",
-      inputSchema: {
+      inputSchema: z.object({
         topic: z.string(),
         sources: z.string(),
         pages: z.number().int().min(1).max(100)
-      }
+      })
     },
     async ({ topic, sources, pages }) => ({
       content: [{
@@ -127,11 +127,11 @@ ${sources}`
     "research_assistant",
     {
       description: "Plan academic research and evaluate the reliability of supplied sources.",
-      inputSchema: {
+      inputSchema: z.object({
         topic: z.string(),
         research_question: z.string(),
         available_sources: z.string().optional()
-      }
+      })
     },
     async ({ topic, research_question, available_sources }) => ({
       content: [{
